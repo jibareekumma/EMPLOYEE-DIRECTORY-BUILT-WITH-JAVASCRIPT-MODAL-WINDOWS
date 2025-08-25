@@ -1,0 +1,503 @@
+$secondaryColorTxts: rgb(36, 36, 236);
+// $borderDebug:  2px solid black;
+$itlx: italic;
+$transix: 0.8s ease-in-out;
+$navBG: rgb(224, 224, 243);
+$lighterTexts: rgb(168, 163, 163);
+$thickBorder: 1px groove rgb(127, 128, 129);
+$lightBorder: 0.5px groove rgb(187, 201, 231);
+
+
+
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+@font-face{
+    src: url(fonts/DiplomataSC-Regular.ttf);
+    font-family: diplomata;
+}
+@font-face{
+    src: url(fonts/Rancho-Regular.ttf);
+    font-family: rancho;
+}
+@font-face{
+    src: url(fonts/Mogra-Regular.ttf);
+    font-family: mogra;
+}
+@font-face{
+    src: url(fonts/CrimsonText-Regular.ttf);
+    font-family: crimsonn;
+}
+
+// img{
+//     width: 200px;
+//     height: 200px;
+// }
+
+html{
+    font-size: 62.5%;
+}
+
+
+body{
+    font-family: sans-serif;
+    width: 100vw;
+    height: auto;
+}
+
+
+header{
+    width: 100%;
+    // position: fixed;
+    top: 5rem;
+    // border: 2px solid black;
+    background-color:  rgb(224, 224, 243);
+   
+}
+
+//styling the icons inside the nav bar
+header img{
+    width: 2.5rem;
+    height: 2.5rem;
+    
+}
+
+#navigationBar{
+     display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    height: auto + 1rem;
+    padding-left: 4rem;
+    padding-right: 4rem;
+    // border: 2px solid green;
+    
+    // background-color: black;
+    // color: white;
+
+
+    .navElements{
+    width: auto;
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    height: auto;
+
+
+        #navIcons{
+        // border: $borderDebug;
+        display: flex;
+        gap: 1.5rem;
+    }
+    .navProfile{
+        display: flex;
+        gap: 1rem;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 1.2rem;
+
+        img{
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            &:hover{
+                cursor: pointer;
+            }
+        }
+        
+    }
+}
+
+    .navLogo{
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+
+        h1{
+            font-size: 3rem;
+            font-weight: 800;
+            color: rgb(36, 36, 236);
+            font-family: diplomata;
+        }
+        h4{
+            font-size: 1.8rem;
+            letter-spacing: -0.5px;
+            font-style: italic;
+            span{
+                color: $secondaryColorTxts;
+            }
+        }
+
+    }
+
+}
+
+#mainContainer{
+    width: 100vw;
+    height: auto;
+    display: flex;
+    flex-direction: row;
+}
+
+aside{
+    width: 20%;
+    position: sticky;
+    height: auto;
+    // border: $borderDebug;
+    display: flex;
+    flex-direction: column;
+    // gap: 2rem;
+    .menuItem{
+        width: 100%;
+        // border: $borderDebug;
+        height: 5.5rem;
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        font-weight: 300;
+        img{
+            width: 2.5rem;
+            height: 2.5rem;
+        }
+
+        &:hover{
+            cursor: pointer;
+            transition: $transix;
+            background-color: $navBG;
+            color: $secondaryColorTxts;
+            font-style: $itlx;
+
+
+        }
+    }
+}
+
+
+main{
+    border-left: $lightBorder;
+    width: 80%;
+    height: auto;
+}
+
+.searchSec{
+    display: flex;
+    // border: $borderDebug;
+    justify-content: space-between;
+    align-items: center;
+    padding-left: 3rem;
+    padding-right: 3rem;
+    height: 5rem;
+    border-bottom: $thickBorder;
+
+    p{
+        color: $lighterTexts;
+        letter-spacing: -0.5px;
+        font-size: 2.2rem;
+        font-family: rancho;
+    }
+    .search{
+        position: relative;
+        // border: $borderDebug;
+        display: flex;
+        align-items: center;
+
+    input{
+        width: 18rem;
+        height: 3rem;
+        padding-left: 1rem;
+    }
+
+    img{
+        width: 1.8rem;
+        height: 1.8rem;
+        position: absolute;
+        right: 1rem;
+    }
+   }
+}
+
+.searchInput{
+    display: flex;
+    flex-direction: flex-start;
+    margin-right: 3rem;
+    gap: 2rem;
+    flex-direction: row;
+    height: 5rem;
+    align-items: center;
+
+    p{
+        font-size: 1.3rem;
+        font-weight: 400;
+        word-spacing: 2px;
+        letter-spacing: -0.5px;
+    }
+
+    select{
+        width: 15rem;
+        height: 3rem;
+        display: flex;
+        align-items: center;
+        padding-left: 1.5rem;
+        background-color: inherit;
+        border: $lightBorder;
+        border-radius: 4px;
+    }
+}
+
+.fullProfile{
+    // border: $borderDebug;
+    display: flex;
+    width: 40vw;
+    height: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: $navBG;
+    gap: 2rem;
+    padding: 2rem;
+    border-radius: 15px;
+    z-index: 15;
+    
+    .profileImg{
+        width: 25%;
+        height: auto;
+        
+        img{
+            width: 8rem;
+            height: 8rem;
+            border-radius: 50%;
+            border: 2px solid white;
+            &:hover{
+                cursor: pointer;
+            }
+            
+        }
+    }
+
+    .fullProfileDetails{
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+
+        .fullProfileNames{
+            display: flex;
+            gap: 0.2rem;
+            flex-direction: column;
+            h4{
+                font-size: 1.5rem;
+                font-weight: 700;
+                font-family: mogra;
+            }
+            a{
+                font-style: italic;
+                font-weight: 600;
+                text-decoration: none;
+                letter-spacing: 1px;
+                font-size: 1rem;
+                color: black;
+                &:hover{
+                    color: blue;
+                }
+            }
+            p{
+                width: 80%;
+                word-spacing: 1.5px;
+                font-size: 1.2rem;
+                line-height: 2rem;
+            }
+        }
+
+        .fullProfileIcons{
+            width: 50%;
+            display: flex;
+            justify-content: space-between;
+
+             img{
+            width: 2.5rem;
+            height: 2.5rem;
+        }
+        }
+
+        .fullProfileBtns{
+            width: 70%;
+            display: flex;
+            flex-direction: row;
+            gap: 2rem;
+
+            .followBtn{
+                width: 12rem;
+                height: 3rem;
+                border-radius: 4px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background-color: black;
+                color: white;
+                font-size: 1.2rem;
+                font-weight: 700;
+                border: none;
+                &:hover{
+                    cursor: pointer;
+                    background-color: white;
+                    color: $lighterTexts;
+                    transition: $transix;
+                }
+            }
+            .contactBtn{
+                width: 12rem;
+                height: 3rem;
+                border-radius: 4px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background-color: white;
+                color: $lighterTexts;
+                font-size: 1.2rem;
+                font-weight: 700;
+                border: none;
+                &:hover{
+                     cursor: pointer;
+                    background-color: black;
+                    color: white;
+                    transition: $transix;
+                }
+            }
+        }
+
+        footer{
+            width: auto;
+            display: flex;
+            justify-content: flex-end;
+            flex-direction: row;
+            margin-right: 4rem;
+            // border: $borderDebug;
+            gap: 0.4rem;
+            height: 3rem;
+            align-items: center;
+            font-size: 1.2rem;
+            word-spacing: 0.3rem;
+
+            .fullProfileFooter{
+                font-weight: 800;
+                color: black;
+                text-decoration: none;
+                
+                &:hover{
+                    color: blue;
+                }
+            }
+        }
+       
+    }
+}
+
+#employeeGrid{
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 2rem;
+
+}
+
+.employee{
+    // border: $borderDebug;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+
+    .jobDetails{
+        display: flex;
+        flex-direction: row;
+        gap: 2rem;
+        align-items: center;
+        // border: $borderDebug;
+
+        .employeePhoto{
+        width: 8rem;
+        height: 8rem;
+        border-radius: 50%;
+    }
+        .names{
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+            width: 60%;
+            font-size: 1.3rem;
+            font-weight: 500;
+            letter-spacing: -0.5px;
+            font-family: crimsonn;
+
+        }
+
+    }
+
+    &:hover{
+        cursor: pointer;
+        background-color: $navBG;
+    }
+   
+
+
+    .contactDetails{
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        padding-top: 2rem;
+
+        .item{
+            display: flex;
+            flex-direction: row;
+            gap: 1rem;
+            align-items: center;
+            a{
+            font-size: 1.3rem;
+            text-decoration: none;
+            color: black;
+            &:hover{
+                color: blue;
+            }
+            }
+        }
+
+
+        .icon{
+        width: 1.5rem;
+        height: 1.5rem;
+    }
+    }
+}
+
+.overlay{
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(53, 49, 102, 0.6);
+  backdrop-filter: blur(3px);
+  z-index: 5;
+}
+
+.closeModal{
+    display: inline-block;
+    font-size: 3rem;
+    position: absolute;
+    top: 0.5rem;
+    right: 1rem;
+    &:hover{
+        cursor: pointer;
+        color: rgb(2, 32, 2);
+        transform: scale(1.1);
+    }
+}
+
+.hidden{
+    display: none;
+}
